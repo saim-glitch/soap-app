@@ -78,7 +78,7 @@ namespace SoapStudio
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = bottom;
             if (backdrop.sharedMesh != null) Destroy(backdrop.sharedMesh);
-            backdrop.sharedMesh = MeshLib.GradientQuad(bottom, top);
+            backdrop.sharedMesh = MeshLib.GradientQuad(bottom.linear, top.linear); // vertex colours are not converted by the shader
             if (Game.Audio != null) Game.Audio.SetAmbience(world.ambience);
         }
 

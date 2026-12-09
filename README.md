@@ -98,7 +98,7 @@ SOUNDS.md                 Every sound file name to record
 
 How a cut works, in short: the soap is a grid of 48 x 128 height samples, each holding a whole number of layers.
 A stroke cuts down to one layer below the highest soap under the blade where it first touched, so one pass
-takes off exactly one layer. The mesh is split into 16 x 16 chunks and only the chunks the blade touched are rebuilt.
+takes off exactly one layer (and never more than one from any spot). The mesh is split into 16 x 16 chunks and only the chunks the blade touched are rebuilt.
 The curl is a ribbon whose length equals the soap that was removed. In Cube mode the cubes are drawn in a few
 instanced batches and become physics pieces only when they break off.
 
@@ -144,7 +144,7 @@ Keep `GatedAnalytics` around the real analytics kit: it is what holds events bac
 1. The first level starts at once. **Nothing is sent anywhere.** Analytics events are held in memory. The ads kit is not started.
 2. When the player lifts their finger after the first stroke that cut soap, the age question appears.
 3. Under 13 (number in `balance.json`): analytics stay off, held events are thrown away, ads are non personalised and marked child directed. No consent form, no tracking prompt.
-4. 13 or over, in a region that needs consent (EU, UK and similar, or when the remote flag `force_consent_form` is on): the consent form appears with separate switches for play statistics and personalised ads.
+4. 13 or over: the consent form appears with separate switches for play statistics and personalised ads. For now it is shown to **everyone**, because the mock can only guess the region from the phone's language setting, and an EU player with an English (US) phone must still be asked. When a real consent kit that knows the region is plugged in, set `force_consent_form` to `false` in `remote_defaults.json`.
 5. Only then: analytics start (and the held events are sent) if allowed, or the held events are dropped if not. The ads kit starts with the chosen flags.
 6. After level 3, on iOS, the tracking permission prompt (mock) appears, only if personalised ads were not refused.
 7. **Settings > Privacy choices** reopens the consent form at any time.
@@ -159,8 +159,8 @@ Ad rules: full screen ads only between levels, never before level 4, at least 60
 | File | Covers |
 | --- | --- |
 | `GameDatabaseTests.cs` | All data files load, every cross reference is valid, 5 soaps / 3 tools / 20 levels, golden and giant rhythm, CSV reader, text lookup. |
-| `SaveSystemTests.cs` | Save and load round trip, first launch, corrupt file falls back to the backup, old versions are migrated, bad values are repaired. |
-| `StrokeAnalyzerTests.cs` | Smoothness scoring (steady, curved, jerky, frantic, frame rate independent), Perfect Layer rule, stars, height grid cutting, Flow meter, the analytics gate, full screen ad rules. |
+| `SaveSystemTests.cs` | Save and load round trip, first launch, corrupt file falls back to the backup, a save interrupted half way is recovered, a damaged file never replaces a good backup, old versions are migrated, bad values are repaired. |
+| `StrokeAnalyzerTests.cs` | Smoothness scoring (steady, curved, jerky, frantic, frame rate independent), Perfect Layer rule, stars, height grid cutting (one layer per stroke), Flow meter, the analytics gate, full screen ad rules. |
 
 ## 10. Test checklist
 
@@ -198,7 +198,7 @@ Start each run from a clean state with **Soap > Delete Local Save** unless the s
 - [ ] A duplicate figure pays coins instead.
 
 **Tools**
-- [ ] Tools opens the list. Chef Knife is owned. Wide Scraper shows "Unlocks at level 5", Five-Blade Rake at level 11.
+- [ ] The Tools button shows at the start of every level (until the first touch). Tools opens the list. Chef Knife is owned. Wide Scraper shows "Unlocks at level 5", Five-Blade Rake at level 11.
 - [ ] After reaching the level, a tool can be bought, selected and upgraded; coins go down by the shown price; the blade changes width.
 - [ ] With too few coins the buy or upgrade button does nothing harmful.
 
@@ -211,8 +211,8 @@ Start each run from a clean state with **Soap > Delete Local Save** unless the s
 
 **Privacy and ads**
 - [ ] Lift your finger after the first cut: the age question appears. Enter 10: no consent form, and no `[Analytics]` lines ever appear.
-- [ ] Delete the save. Enter 30: `[Analytics]` lines now appear, starting with the held `session_start` and `level_start` events.
-- [ ] To see the consent form outside the EU, set `force_consent_form` to `true` in `remote_defaults.json`, delete the save, and answer 30. "Allow neither" leaves analytics off.
+- [ ] Delete the save. Enter 30, then "Allow both": `[Analytics]` lines now appear, starting with the held `session_start` and `level_start` events.
+- [ ] Delete the save, answer 30, choose "Allow neither" on the consent form: no `[Analytics]` lines ever appear.
 - [ ] No full screen ad appears before level 4. From then on at most one every 60 seconds and only between levels.
 - [ ] Settings > Privacy choices reopens the form (when a form applies) and the new choice is respected.
 

@@ -28,9 +28,9 @@ namespace SoapStudio
             panel = bg.rectTransform;
             panel.anchorMin = new Vector2(0f, 0f); panel.anchorMax = new Vector2(1f, 0f);
             panel.pivot = new Vector2(0.5f, 0f);
-            panel.sizeDelta = new Vector2(-40f, 900f);
-            panel.anchoredPosition = new Vector2(0f, -920f);
-            Tween.To(-920f, 24f, 0.4f, v => panel.anchoredPosition = new Vector2(0f, v), Ease.OutCubic, null, 0f, true, panel);
+            panel.sizeDelta = new Vector2(-40f, 990f);
+            panel.anchoredPosition = new Vector2(0f, -1010f);
+            Tween.To(-1010f, 24f, 0.4f, v => panel.anchoredPosition = new Vector2(0f, v), Ease.OutCubic, null, 0f, true, panel);
 
             // Stars.
             for (int i = 0; i < 3; i++)

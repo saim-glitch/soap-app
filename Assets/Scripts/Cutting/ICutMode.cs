@@ -82,6 +82,9 @@ namespace SoapStudio
     public sealed class PieceImpact : MonoBehaviour
     {
         float lastSlide;
+        Rigidbody body;
+
+        void Awake() { body = GetComponent<Rigidbody>(); }
 
         void OnCollisionEnter(Collision collision)
         {
@@ -93,14 +96,13 @@ namespace SoapStudio
 
         void OnCollisionStay(Collision collision)
         {
+            // Runs for every touching piece every physics step: check at most four times a second.
             if (Game.Audio == null || Time.time - lastSlide < 0.25f) return;
-            var body = collision.rigidbody != null && collision.rigidbody.isKinematic ? null : GetComponent<Rigidbody>();
-            if (body == null) body = GetComponent<Rigidbody>();
-            if (body == null || body.isKinematic) return;
+            lastSlide = Time.time;
+            if (body == null || body.isKinematic || body.IsSleeping()) return;
             Vector3 vel = body.linearVelocity;
             float lateral = new Vector2(vel.x, vel.z).magnitude;
             if (lateral < 0.5f || Mathf.Abs(vel.y) > 0.6f) return;
-            lastSlide = Time.time;
             Game.Audio.PlaySlide(transform.position, Mathf.Clamp01(lateral / 3f));
         }
     }

@@ -46,6 +46,8 @@ namespace SoapStudio
             curl.body.linearDamping = 0.3f;
             curl.body.angularDamping = 1.2f;
             curl.body.isKinematic = true;
+            // A curl let go while it still touches the blade is nudged out gently, not shot away.
+            curl.body.maxDepenetrationVelocity = 1.0f;
             curl.capsule = go.AddComponent<CapsuleCollider>();
             curl.capsule.direction = 0;
             curl.capsule.enabled = false;

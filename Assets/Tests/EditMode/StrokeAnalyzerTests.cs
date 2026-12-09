@@ -159,6 +159,28 @@ namespace SoapStudio.Tests
         }
 
         [Test]
+        public void OneStrokeTakesAtMostOneLayerFromEachSpot()
+        {
+            var grid = new HeightGrid(1f, 2.7f, 0.3f, 0.035f, 4);
+            int touched;
+            // Dig one spot down two layers with two strokes.
+            for (int s = 0; s < 2; s++)
+            {
+                grid.BeginStroke();
+                grid.Cut(new Vector2(0f, 0f), new Vector2(0f, 0.01f), 0.05f, s + 1, 0f, out touched);
+            }
+            Assert.AreEqual(2, grid.MaxLevel);
+            // A stroke that starts in the hole (plane 3) and sweeps over untouched soap
+            // takes only the top layer off the untouched part.
+            grid.BeginStroke();
+            grid.Cut(new Vector2(0f, 0f), new Vector2(0f, 1f), 0.05f, 3, 0f, out touched);
+            Assert.AreEqual(3, grid.MaxLevel, "the hole goes one deeper");
+            Assert.AreEqual(0, grid.level[grid.Index(HeightGrid.DefaultNX / 2, HeightGrid.DefaultNZ - 1)], "far end untouched");
+            int mid = grid.level[grid.Index(HeightGrid.DefaultNX / 2, (int)(HeightGrid.DefaultNZ * 0.8f))];
+            Assert.AreEqual(1, mid, "fresh soap loses exactly one layer");
+        }
+
+        [Test]
         public void HeightGridReportsOnlyTheTouchedArea()
         {
             var grid = new HeightGrid(1f, 2.7f, 0.3f, 0.035f, 3);

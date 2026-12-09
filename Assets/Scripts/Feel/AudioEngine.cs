@@ -85,6 +85,27 @@ namespace SoapStudio
 
         public void PreloadGlobals(params string[] names) { foreach (var n in names) Clip(n); }
 
+        /// <summary>
+        /// Generates the remaining sounds one per frame after start-up, so the long ones
+        /// (fanfare, shimmer) are never generated in the middle of a stroke or a reveal,
+        /// and start-up itself stays fast.
+        /// </summary>
+        public void PreloadGradually(string[] names)
+        {
+            if (names != null && names.Length > 0) StartCoroutine(PreloadRoutine(names));
+        }
+
+        System.Collections.IEnumerator PreloadRoutine(string[] names)
+        {
+            yield return null;
+            yield return null;
+            foreach (var n in names)
+            {
+                Clip(n);
+                yield return null;
+            }
+        }
+
         public void SetAmbience(string clipName)
         {
             var clip = Clip(clipName);

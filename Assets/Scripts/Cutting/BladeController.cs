@@ -241,6 +241,10 @@ namespace SoapStudio
                         position = target;
                         speed = 0f; bite = 0f;
                         pose = MakePose();
+                        // Jump the pusher to the finger first, so it does not sweep across
+                        // the table from where the last stroke ended.
+                        pusherBody.position = position;
+                        pusherBody.rotation = Quaternion.LookRotation(travel, Vector3.up);
                         pusher.enabled = true;
                         trail.Clear();
                         listener.OnStrokeBegin(pose);
@@ -272,6 +276,9 @@ namespace SoapStudio
                     if (instantSpeed > 0.12f)
                     {
                         Vector3 dir = delta.normalized;
+                        // A sharp reversal (scrubbing back and forth) flips the blade at once;
+                        // turning through 180 degrees would sweep its edge over a whole disc.
+                        if (Vector3.Dot(dir, travel) < -0.5f) travel = dir;
                         travel = Vector3.Slerp(travel, dir, 1f - Mathf.Exp(-tuning.turnRate * dt)).normalized;
                         travel.y = 0f;
                         if (travel.sqrMagnitude < 1e-6f) travel = dir;

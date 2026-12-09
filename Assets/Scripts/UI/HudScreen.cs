@@ -39,6 +39,7 @@ namespace SoapStudio
             AddShadow(subLabel);
 
             var bar = UIFactory.Panel("Progress", playGroup, new Color(0f, 0f, 0f, 0.22f));
+            bar.raycastTarget = false;
             UIFactory.PinCentered(bar.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -188f), new Vector2(640f, 30f));
             progressFill = UIFactory.Panel("Fill", bar.transform, UIFactory.Mint);
             progressFill.raycastTarget = false;
@@ -48,6 +49,7 @@ namespace SoapStudio
             AddShadow(cutCoinsLabel);
 
             flowBack = UIFactory.Panel("Flow", playGroup, new Color(0f, 0f, 0f, 0.22f));
+            flowBack.raycastTarget = false;
             flowBar = flowBack.rectTransform;
             flowFill = UIFactory.Panel("Fill", flowBar, UIFactory.Sky);
             flowFill.raycastTarget = false;

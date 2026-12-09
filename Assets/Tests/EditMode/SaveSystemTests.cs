@@ -103,6 +103,39 @@ namespace SoapStudio.Tests
         }
 
         [Test]
+        public void InterruptedSaveIsRecoveredFromTheTemporaryFile()
+        {
+            var system = new SaveSystem(dir);
+            system.Load().coins = 10;
+            system.Save();
+            // Closed between "delete the old file" and "move the new one in place".
+            SaveData newer = SaveSystem.CreateNew();
+            newer.coins = 99;
+            File.WriteAllText(system.FilePath + ".tmp", SaveSystem.ToJson(newer));
+            File.Delete(system.FilePath);
+
+            Assert.AreEqual(99, new SaveSystem(dir).Load().coins);
+        }
+
+        [Test]
+        public void ADamagedFileNeverReplacesAGoodBackup()
+        {
+            var system = new SaveSystem(dir);
+            system.Load().coins = 50;
+            system.Save();
+            system.Data.coins = 60;
+            system.Save(); // backup holds 50, main holds 60
+            File.WriteAllText(system.FilePath, "garbage");
+
+            var again = new SaveSystem(dir);
+            Assert.AreEqual(50, again.Load().coins); // loaded from the backup
+            again.Data.coins = 70;
+            again.Save(); // must not copy the damaged file over the backup
+            File.WriteAllText(again.FilePath, "garbage");
+            Assert.AreEqual(50, new SaveSystem(dir).Load().coins);
+        }
+
+        [Test]
         public void OldVersionIsMigratedToTheCurrentOne()
         {
             // A version 0 file: no version field, no install id.

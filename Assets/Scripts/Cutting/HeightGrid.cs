@@ -57,8 +57,20 @@ namespace SoapStudio
             for (int i = 0; i < cutTime.Length; i++) cutTime[i] = UncutTime;
             histogram = new int[this.goalLevel + 1];
             histogram[0] = level.Length;
+            strokeStamp = new int[level.Length];
+            strokeBase = new byte[level.Length];
+            strokeId = 1;
             ClearDirty();
         }
+
+        // Each sample can lose at most one layer per stroke: these remember its level
+        // when the current stroke first reached it.
+        int[] strokeStamp;
+        byte[] strokeBase;
+        int strokeId;
+
+        /// <summary>Starts a new stroke. Every sample may lose one more layer in it.</summary>
+        public void BeginStroke() { strokeId++; }
 
         public int Index(int ix, int iz) { return iz * nx + ix; }
         public float SampleX(int ix) { return -sizeX * 0.5f + ix * cellX; }
@@ -152,12 +164,14 @@ namespace SoapStudio
                     touched++;
                     int i = iz * nx + ix;
                     int old = level[i];
-                    if (old >= planeLevel) continue;
+                    if (strokeStamp[i] != strokeId) { strokeStamp[i] = strokeId; strokeBase[i] = (byte)old; }
+                    int target = Mathf.Min(planeLevel, strokeBase[i] + 1);
+                    if (old >= target) continue;
                     histogram[old]--;
-                    histogram[planeLevel]++;
-                    level[i] = (byte)planeLevel;
+                    histogram[target]++;
+                    level[i] = (byte)target;
                     cutTime[i] = time;
-                    removed += planeLevel - old;
+                    removed += target - old;
                     if (ix < DirtyMinX) DirtyMinX = ix;
                     if (ix > DirtyMaxX) DirtyMaxX = ix;
                     if (iz < DirtyMinZ) DirtyMinZ = iz;

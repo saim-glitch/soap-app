@@ -19,6 +19,7 @@ namespace SoapStudio
         SoapCurl[] activeCurls = new SoapCurl[0];
         float[] curlLimit = new float[0];
         Material pieceMaterial;
+        Material barMaterial;
         Color[] layers;
         readonly JellyWobble wobble = new JellyWobble();
         Rng rng = new Rng(12345);
@@ -47,11 +48,13 @@ namespace SoapStudio
             root.localScale = baseScale;
 
             field = root.gameObject.AddComponent<SoapHeightfield>();
-            field.Build(grid, Materials.SoapBar(ctx.soap, ctx.golden, height, ctx.balance.feel.wetDullSeconds));
+            barMaterial = Materials.SoapBar(ctx.soap, ctx.golden, height, ctx.balance.feel.wetDullSeconds);
+            field.Build(grid, barMaterial);
             pieceMaterial = Materials.SoapPiece(ctx.soap, ctx.golden, true);
             wobble.Amount = ctx.soap.wobble;
 
             curlPool = new ObjectPool<SoapCurl>(() => SoapCurl.Create(ctx.piecesRoot), b.maxCurls, null, c => c.ResetForPool());
+            curlPool.CanRecycle = c => !c.Attached; // never take a curl away from a blade
             curlPool.Prewarm(6);
         }
 
@@ -71,6 +74,7 @@ namespace SoapStudio
         public void StrokeBegin(BladePose pose)
         {
             planeLevel = -1;
+            grid.BeginStroke();
             // Give feedback on the very first bite instead of after a full tick spacing.
             tickAccum = ctx.balance.shave.tickSpacing;
             EnsureBlades(Mathf.Max(1, pose.blades));
@@ -256,6 +260,8 @@ namespace SoapStudio
             if (ctx != null && ctx.piecesRoot != null)
                 for (int i = ctx.piecesRoot.childCount - 1; i >= 0; i--) Destroy(ctx.piecesRoot.GetChild(i).gameObject);
             if (root != null) Destroy(root.gameObject);
+            if (barMaterial != null) Destroy(barMaterial);
+            if (pieceMaterial != null) Destroy(pieceMaterial);
             Destroy(this);
         }
     }

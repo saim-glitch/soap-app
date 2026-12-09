@@ -5,7 +5,7 @@
     { "key": "interstitial_every_n_levels", "value": "2" },
     { "key": "rewarded_triple_enabled", "value": "true" },
     { "key": "feature_flow_meter", "value": "true" },
-    { "key": "force_consent_form", "value": "false" },
+    { "key": "force_consent_form", "value": "true" },
     { "key": "level_order", "value": "" },
     { "key": "price_remove_ads", "value": "$3.99" }
   ],

@@ -29,7 +29,9 @@ namespace SoapStudio
 
         public SaveData Load()
         {
-            Data = TryRead(FilePath) ?? TryRead(BackupPath) ?? CreateNew();
+            // The temporary file is complete whenever it exists without a main file
+            // (the app was closed between the two steps of Save).
+            Data = TryRead(FilePath) ?? TryRead(TempPath) ?? TryRead(BackupPath) ?? CreateNew();
             return Data;
         }
 
@@ -65,12 +67,17 @@ namespace SoapStudio
                 Data.version = CurrentVersion;
                 Data.savedUtcTicks = DateTime.UtcNow.Ticks;
                 Directory.CreateDirectory(directory);
+                // 1. Write the new save next to the old one.
                 File.WriteAllText(TempPath, ToJson(Data));
                 if (File.Exists(FilePath))
                 {
-                    if (File.Exists(BackupPath)) File.Delete(BackupPath);
-                    File.Move(FilePath, BackupPath);
+                    // 2. Keep the current file as the backup, but only if it is readable:
+                    //    a damaged file must never replace a good backup.
+                    if (TryRead(FilePath) != null) File.Copy(FilePath, BackupPath, true);
+                    File.Delete(FilePath);
                 }
+                // 3. Put the new save in place. Until this line runs, Load finds the
+                //    complete temporary file.
                 File.Move(TempPath, FilePath);
                 if (Saved != null) Saved(Data);
                 return true;

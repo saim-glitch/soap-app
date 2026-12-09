@@ -182,6 +182,11 @@ namespace SoapStudio.EditorTools
                 list.GetArrayElementAtIndex(list.arraySize - 1).objectReferenceValue = shader;
                 added++;
             }
+            // Every material is made in code, so no material asset in the build asks for GPU
+            // instancing; keep the instancing variants or the cube bar would not draw on phones.
+            SerializedProperty instancing = settings.FindProperty("m_InstancingStripping");
+            if (instancing != null) { instancing.intValue = 2; report.Add("Instancing Variants set to Keep All"); } // 2 = Keep All
+            else report.Add("WARNING: set Project Settings > Graphics > Instancing Variants to Keep All by hand");
             settings.ApplyModifiedPropertiesWithoutUndo();
             report.Add(added > 0 ? "Added " + added + " shader(s) to Always Included Shaders" : "Always Included Shaders already up to date");
         }

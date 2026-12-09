@@ -23,6 +23,7 @@ namespace SoapStudio
             piece.body = go.AddComponent<Rigidbody>();
             piece.body.mass = 0.08f;
             piece.body.angularDamping = 0.4f;
+            piece.body.maxDepenetrationVelocity = 1.5f; // cubes breaking under the blade slide out, not pop
             go.AddComponent<PieceImpact>();
             return piece;
         }
@@ -109,6 +110,8 @@ namespace SoapStudio
             for (int i = 0; i < total; i++) alive[i] = true;
             columnHeight = new int[nx * nz];
             for (int i = 0; i < columnHeight.Length; i++) columnHeight[i] = ny;
+            strokeStamp = new int[nx * nz];
+            strokeBaseTop = new int[nx * nz];
             layerAlive = new int[ny];
             for (int y = 0; y < ny; y++) layerAlive[y] = nx * nz;
 
@@ -150,7 +153,7 @@ namespace SoapStudio
 
             wobble.Amount = ctx.soap.wobble;
             pieces = new ObjectPool<CubePiece>(() => CubePiece.Create(ctx.piecesRoot, material), b.maxPieces, null, p => p.ResetForPool());
-            pieces.Prewarm(Mathf.Min(48, b.maxPieces));
+            pieces.Prewarm(Mathf.Min(total, b.maxPieces));
         }
 
         void UpdateColumnCollider(int x, int z)
@@ -169,7 +172,13 @@ namespace SoapStudio
             return new Vector2(l.x, l.z);
         }
 
-        public void StrokeBegin(BladePose pose) { planeLayer = -1; }
+        public void StrokeBegin(BladePose pose) { planeLayer = -1; strokeId++; }
+
+        // Each column can lose at most its top cube per stroke: its height when the
+        // current stroke first reached it.
+        int[] strokeStamp;
+        int[] strokeBaseTop;
+        int strokeId = 1;
 
         static float SqrDistanceToSegment(Vector2 p, Vector2 a, Vector2 b, out float along)
         {
@@ -224,9 +233,12 @@ namespace SoapStudio
                         float along;
                         if (SqrDistanceToSegment(new Vector2(c.x, c.z), e0, e1, out along) > radius * radius) continue;
                         covered++;
-                        int topY = columnHeight[Column(x, z)] - 1;
+                        int col = Column(x, z);
+                        int topY = columnHeight[col] - 1;
+                        if (strokeStamp[col] != strokeId) { strokeStamp[col] = strokeId; strokeBaseTop[col] = topY; }
+                        int lowest = Mathf.Max(planeLayer, strokeBaseTop[col]);
                         float fromCentre = Mathf.Abs(along - 0.5f) * to.width / size; // cubes out from the middle of the blade
-                        for (int y = topY; y >= planeLayer && y >= 0; y--)
+                        for (int y = topY; y >= lowest && y >= 0; y--)
                         {
                             int idx = Index(x, y, z);
                             if (!alive[idx] || scheduled[idx]) continue;

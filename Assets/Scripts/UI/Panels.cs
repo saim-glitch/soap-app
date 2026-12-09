@@ -30,9 +30,21 @@ namespace SoapStudio
                 var bg = UIFactory.Panel("Panel", Safe, UIFactory.Cream);
                 Panel = bg.rectTransform;
                 UIFactory.PinCentered(Panel, new Vector2(0.5f, 0.5f), Vector2.zero, size);
+                FitWidth(Panel, size.x);
                 Tween.PopIn(Panel, 0.28f);
             }
             Modal.Push();
+        }
+
+        /// <summary>On very tall phones the canvas is narrower than the panel: shrink it to fit with a margin.</summary>
+        static void FitWidth(RectTransform panel, float wanted)
+        {
+            var parent = panel.parent as RectTransform;
+            if (parent == null) return;
+            Canvas.ForceUpdateCanvases();
+            float available = parent.rect.width - 40f;
+            if (available > 100f && available < wanted)
+                panel.sizeDelta = new Vector2(available, panel.sizeDelta.y);
         }
 
         public void Close()

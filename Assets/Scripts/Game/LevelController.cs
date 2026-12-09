@@ -118,6 +118,7 @@ namespace SoapStudio
             Game.Economy.UnlockSoapIfNew(soap.id, levelNumber);
             AnalyticsEvents.LevelStart(levelNumber, level, Game.Save.selectedTool);
             Game.UI.Hud.BeginLevel(levelNumber, level, soap);
+            Game.UI.ShowHome();
             state = State.Playing;
         }
 

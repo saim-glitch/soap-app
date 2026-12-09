@@ -113,6 +113,11 @@ Shader "SoapStudio/SoapLit"
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
+            half3 SoapSrgbToLinear(half3 c)
+            {
+                return c * (c * (c * 0.305306011 + 0.682171111) + 0.012522878);
+            }
+
             Varyings Vert(Attributes input)
             {
                 Varyings output = (Varyings)0;
@@ -123,6 +128,10 @@ Shader "SoapStudio/SoapLit"
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.positionOS = input.positionOS.xyz;
                 output.color = input.color;
+                #ifndef UNITY_COLORSPACE_GAMMA
+                // Mesh vertex colours are stored as sRGB; material colours are already linear.
+                output.color.rgb = SoapSrgbToLinear(output.color.rgb);
+                #endif
                 output.cutTime = input.uv.x;
                 return output;
             }
@@ -226,7 +235,12 @@ Shader "SoapStudio/SoapLit"
                 }
 
                 half3 ambient = _SoapAmbient.rgb * albedo * (0.75 + 0.25 * N.y);
-                half3 color = ambient + diffuse + scatter + (spec + fresnel) * mainLight.color + glitter + _Emission.rgb;
+                // Soft shoulder: light soap under a bright light rolls off towards white
+                // instead of clipping flat, so the shape and the wet highlight stay visible.
+                half3 lit = ambient + diffuse + scatter;
+                half3 over = max(lit - 0.8, 0.0);
+                lit = min(lit, 0.8) + over / (1.0 + over * 5.0);
+                half3 color = lit + (spec + fresnel) * mainLight.color + glitter + _Emission.rgb;
                 return half4(color, _Opacity);
             }
             ENDHLSL

@@ -19,7 +19,11 @@ namespace SoapStudio
         int created;
 
         public int LiveCount { get { return live.Count; } }
-        public IEnumerable<T> Live { get { return live; } }
+        /// <summary>Live objects, oldest first. A LinkedList so foreach does not allocate.</summary>
+        public LinkedList<T> Live { get { return live; } }
+
+        /// <summary>When the pool is full, only objects this accepts are recycled (oldest first).</summary>
+        public Func<T, bool> CanRecycle;
 
         public ObjectPool(Func<T> factory, int capacity, Action<T> onGet = null, Action<T> onRelease = null)
         {
@@ -48,8 +52,12 @@ namespace SoapStudio
             else if (created < capacity) { item = factory(); created++; }
             else
             {
-                item = live.First.Value;
-                live.RemoveFirst();
+                LinkedListNode<T> node = live.First;
+                if (CanRecycle != null)
+                    while (node != null && !CanRecycle(node.Value)) node = node.Next;
+                if (node == null) node = live.First;
+                item = node.Value;
+                live.Remove(node);
                 if (onRelease != null) onRelease(item);
             }
             live.AddLast(item);

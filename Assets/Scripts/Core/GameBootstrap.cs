@@ -65,8 +65,8 @@ namespace SoapStudio
 
             // Straight into a level: the first cut is possible as soon as the app is up.
             Game.Level.StartLevel(save.nextLevel);
-            Game.UI.ShowHome();
-            Game.Audio.PreloadGlobals("ui_tap", "chime_perfect_layer", "flow_full", "final_cut_whoosh");
+            Game.Audio.PreloadGlobals("ui_tap");
+            Game.Audio.PreloadGradually(Game.Db.Sounds.global);
         }
 
         GameObject NewChild(string childName)

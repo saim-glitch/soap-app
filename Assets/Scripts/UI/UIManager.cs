@@ -28,6 +28,7 @@ namespace SoapStudio
         public CoinCounter(Transform parent, int startValue)
         {
             var pill = UIFactory.Panel("Coins", parent, new Color(1f, 1f, 1f, 0.92f));
+            pill.raycastTarget = false;
             Root = pill.rectTransform;
             var coin = UIFactory.Icon("Coin", Root, SpriteLib.Circle, UIFactory.Gold);
             icon = coin.rectTransform;
@@ -110,6 +111,8 @@ namespace SoapStudio
 
         RectTransform home;
         Text hint;
+        Text title;
+        bool titleShown;
         TweenHandle hintPulse;
 
         public bool ModalOpen { get { return Modal.Count > 0; } }
@@ -140,7 +143,7 @@ namespace SoapStudio
             home = UIFactory.NewRect("Home", Root);
             UIFactory.Stretch(home);
 
-            var title = UIFactory.Label("Title", home, Game.T("app.title"), 96, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+            title = UIFactory.Label("Title", home, Game.T("app.title"), 96, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
             UIFactory.PinCentered(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -330f), new Vector2(900f, 130f));
             var shadow = title.gameObject.AddComponent<Shadow>();
             shadow.effectColor = new Color(0f, 0f, 0f, 0.25f);
@@ -156,9 +159,16 @@ namespace SoapStudio
             UIFactory.PinCentered((RectTransform)tools.transform, new Vector2(0.5f, 0f), new Vector2(0f, 190f), new Vector2(360f, 120f));
         }
 
-        /// <summary>Shows the title, the drag hint and the Tools button over the waiting soap.</summary>
+        /// <summary>
+        /// Shows the drag hint and the Tools button over the waiting soap, at the start of
+        /// every level, so Tools can always be reached between levels. The game title only
+        /// shows on the first level of a session. The first touch on the soap hides it all.
+        /// </summary>
         public void ShowHome()
         {
+            if (home == null) return;
+            title.gameObject.SetActive(!titleShown);
+            titleShown = true;
             home.gameObject.SetActive(true);
             if (hintPulse != null) hintPulse.Kill();
             Pulse();

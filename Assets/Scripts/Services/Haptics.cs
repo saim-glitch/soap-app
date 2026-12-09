@@ -142,7 +142,7 @@ namespace SoapStudio
     /// <summary>iOS haptics through Core Haptics. Native side: Assets/Plugins/iOS/SoapHapticsBridge.mm.</summary>
     public sealed class IOSHapticsService : IHapticsService
     {
-        [DllImport("__Internal")] static extern bool SoapHaptics_Init();
+        [DllImport("__Internal")] [return: MarshalAs(UnmanagedType.U1)] static extern bool SoapHaptics_Init();
         [DllImport("__Internal")] static extern void SoapHaptics_Tick(float intensity, float sharpness);
         [DllImport("__Internal")] static extern void SoapHaptics_Continuous(float intensity, float sharpness);
         [DllImport("__Internal")] static extern void SoapHaptics_Pulse(float intensity, float seconds);
