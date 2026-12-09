@@ -1,0 +1,25 @@
+{
+  "families": [
+    { "id": "creamy", "scrape": "creamy_scrape_loop",
+      "snaps": ["creamy_snap_01", "creamy_snap_02", "creamy_snap_03", "creamy_snap_04"],
+      "drops": ["creamy_drop_01", "creamy_drop_02", "creamy_drop_03"],
+      "slides": ["creamy_slide_01", "creamy_slide_02"] },
+    { "id": "dry_crunchy", "scrape": "dry_crunchy_scrape_loop",
+      "snaps": ["dry_crunchy_snap_01", "dry_crunchy_snap_02", "dry_crunchy_snap_03", "dry_crunchy_snap_04"],
+      "drops": ["dry_crunchy_drop_01", "dry_crunchy_drop_02", "dry_crunchy_drop_03"],
+      "slides": ["dry_crunchy_slide_01", "dry_crunchy_slide_02"] },
+    { "id": "glassy", "scrape": "glassy_scrape_loop",
+      "snaps": ["glassy_snap_01", "glassy_snap_02", "glassy_snap_03", "glassy_snap_04"],
+      "drops": ["glassy_drop_01", "glassy_drop_02", "glassy_drop_03"],
+      "slides": ["glassy_slide_01", "glassy_slide_02"] },
+    { "id": "foamy", "scrape": "foamy_scrape_loop",
+      "snaps": ["foamy_snap_01", "foamy_snap_02", "foamy_snap_03", "foamy_snap_04"],
+      "drops": ["foamy_drop_01", "foamy_drop_02", "foamy_drop_03"],
+      "slides": ["foamy_slide_01", "foamy_slide_02"] }
+  ],
+  "global": [
+    "ui_tap", "ui_coin_tick", "ui_rollup_tick", "ui_star_01", "ui_star_02", "ui_star_03", "ui_whoosh",
+    "chime_perfect_layer", "flow_full", "flow_shimmer_loop", "final_cut_whoosh",
+    "prize_reveal_fanfare", "confetti_pop", "amb_spa_loop"
+  ]
+}

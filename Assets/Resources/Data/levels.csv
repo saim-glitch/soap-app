@@ -1,0 +1,21 @@
+id,world,soap,mode,goal,twist,prize,par,note
+1,spa_bathroom,classic_white,shave,2,none,auto,8,Tutorial: first shave
+2,spa_bathroom,classic_white,shave,3,none,auto,12,
+3,spa_bathroom,lavender_swirl,shave,3,none,auto,12,New soap: Lavender Swirl
+4,spa_bathroom,lavender_swirl,cube,1,none,auto,8,New mode: Cube
+5,spa_bathroom,classic_white,shave,3,golden,auto,12,Golden bonus + Wide Scraper unlocks
+6,spa_bathroom,honeycomb,cube,2,none,auto,14,New soap: Honeycomb Crunch
+7,spa_bathroom,rainbow_layer_cake,shave,4,none,auto,14,New soap: Rainbow Layer Cake
+8,spa_bathroom,rainbow_layer_cake,cube,2,none,auto,14,
+9,spa_bathroom,honeycomb,shave,3,none,auto,12,
+10,spa_bathroom,rainbow_layer_cake,shave,8,giant,auto,30,Giant soap with legendary prize
+11,spa_bathroom,mint_jelly,shave,3,none,auto,12,New soap: Mint Jelly + Five Blade Rake unlocks
+12,spa_bathroom,mint_jelly,cube,2,none,auto,14,
+13,spa_bathroom,lavender_swirl,shave,4,none,auto,14,
+14,spa_bathroom,honeycomb,cube,3,none,auto,20,
+15,spa_bathroom,lavender_swirl,cube,2,golden,auto,14,Golden bonus
+16,spa_bathroom,rainbow_layer_cake,shave,5,none,auto,18,
+17,spa_bathroom,mint_jelly,shave,4,none,auto,14,
+18,spa_bathroom,classic_white,cube,3,none,auto,20,
+19,spa_bathroom,lavender_swirl,shave,5,none,auto,18,
+20,spa_bathroom,rainbow_layer_cake,cube,3,giant,auto,28,Giant soap with legendary prize

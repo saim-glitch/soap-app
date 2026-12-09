@@ -1,0 +1,37 @@
+{
+  "tools": [
+    {
+      "id": "chef_knife", "name": "Chef Knife", "shape": "knife", "blades": 1,
+      "unlockLevel": 1, "price": 0, "bladeColor": "#DDE3EA", "handleColor": "#3A2A22", "trailColor": "#FFF3B0",
+      "levels": [
+        { "width": 0.34, "sharpness": 0.20, "trail": 0.2, "cost": 0 },
+        { "width": 0.38, "sharpness": 0.32, "trail": 0.4, "cost": 120 },
+        { "width": 0.42, "sharpness": 0.45, "trail": 0.6, "cost": 260 },
+        { "width": 0.46, "sharpness": 0.60, "trail": 0.8, "cost": 480 },
+        { "width": 0.50, "sharpness": 0.75, "trail": 1.0, "cost": 800 }
+      ]
+    },
+    {
+      "id": "wide_scraper", "name": "Wide Scraper", "shape": "scraper", "blades": 1,
+      "unlockLevel": 5, "price": 200, "bladeColor": "#C9D4DE", "handleColor": "#2F6FB5", "trailColor": "#B0E6FF",
+      "levels": [
+        { "width": 0.56, "sharpness": 0.15, "trail": 0.2, "cost": 0 },
+        { "width": 0.62, "sharpness": 0.25, "trail": 0.4, "cost": 180 },
+        { "width": 0.68, "sharpness": 0.35, "trail": 0.6, "cost": 360 },
+        { "width": 0.74, "sharpness": 0.50, "trail": 0.8, "cost": 620 },
+        { "width": 0.80, "sharpness": 0.65, "trail": 1.0, "cost": 1000 }
+      ]
+    },
+    {
+      "id": "five_blade_rake", "name": "Five Blade Rake", "shape": "rake", "blades": 5,
+      "unlockLevel": 11, "price": 600, "bladeColor": "#E8E2D0", "handleColor": "#B5482F", "trailColor": "#FFC9B0",
+      "levels": [
+        { "width": 0.60, "sharpness": 0.25, "trail": 0.2, "cost": 0 },
+        { "width": 0.65, "sharpness": 0.35, "trail": 0.4, "cost": 250 },
+        { "width": 0.70, "sharpness": 0.45, "trail": 0.6, "cost": 500 },
+        { "width": 0.75, "sharpness": 0.60, "trail": 0.8, "cost": 850 },
+        { "width": 0.80, "sharpness": 0.75, "trail": 1.0, "cost": 1300 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "soaps": [
+    {
+      "id": "classic_white", "name": "Classic White Bar", "rarity": 0, "family": "creamy",
+      "behaviour": "curl", "curls": true, "hardness": 0.3, "curlTightness": 0.55, "curlMaxLength": 1.6, "wobble": 0,
+      "layerColors": ["#EDE6DA", "#F6F1E8", "#FCFAF5"],
+      "swirlColor": "#FFFFFF", "swirl": 0, "glitter": 0, "opacity": 1,
+      "sss": 0.6, "sssColor": "#FFE2C4", "gloss": 0.35,
+      "particleSet": "flakes", "dustColor": "#FFFFFF"
+    },
+    {
+      "id": "lavender_swirl", "name": "Lavender Swirl", "rarity": 0, "family": "creamy",
+      "behaviour": "curl", "curls": true, "hardness": 0.35, "curlTightness": 0.75, "curlMaxLength": 1.9, "wobble": 0,
+      "layerColors": ["#A78BD6", "#B9A2E0", "#CDB9F0"],
+      "swirlColor": "#F6F0FF", "swirl": 0.65, "glitter": 0, "opacity": 1,
+      "sss": 0.65, "sssColor": "#E7C8FF", "gloss": 0.4,
+      "particleSet": "flakes", "dustColor": "#EADFFF"
+    },
+    {
+      "id": "rainbow_layer_cake", "name": "Rainbow Layer Cake", "rarity": 1, "family": "creamy",
+      "behaviour": "curl", "curls": true, "hardness": 0.4, "curlTightness": 0.6, "curlMaxLength": 1.7, "wobble": 0,
+      "layerColors": ["#7C5CE0", "#3FA7F0", "#48C774", "#FFD23F", "#FF6B6B"],
+      "swirlColor": "#FFFFFF", "swirl": 0, "glitter": 0.15, "opacity": 1,
+      "sss": 0.5, "sssColor": "#FFE0E0", "gloss": 0.45,
+      "particleSet": "flakes", "dustColor": "#FFF4F4"
+    },
+    {
+      "id": "honeycomb", "name": "Honeycomb Crunch", "rarity": 1, "family": "dry_crunchy",
+      "behaviour": "crumble", "curls": true, "hardness": 0.8, "curlTightness": 0.25, "curlMaxLength": 0.22, "wobble": 0,
+      "layerColors": ["#C98519", "#E3A224", "#F4BE3C"],
+      "swirlColor": "#FFE9A8", "swirl": 0.25, "glitter": 0, "opacity": 1,
+      "sss": 0.75, "sssColor": "#FFB648", "gloss": 0.2,
+      "particleSet": "crumbs", "dustColor": "#FFE2A0"
+    },
+    {
+      "id": "mint_jelly", "name": "Mint Jelly", "rarity": 2, "family": "foamy",
+      "behaviour": "jelly", "curls": true, "hardness": 0.12, "curlTightness": 0.4, "curlMaxLength": 1.2, "wobble": 1,
+      "layerColors": ["#3FC790", "#63D9A8", "#8BE9C3"],
+      "swirlColor": "#DFFFF2", "swirl": 0.15, "glitter": 0.1, "opacity": 1,
+      "sss": 1.0, "sssColor": "#B8FFE0", "gloss": 0.85,
+      "particleSet": "droplets", "dustColor": "#D8FFF0"
+    }
+  ]
+}
