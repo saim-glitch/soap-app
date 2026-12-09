@@ -1,0 +1,87 @@
+{
+  "economy": {
+    "startingCoins": 0,
+    "levelBaseCoins": 40,
+    "levelCoinsPerLevel": 2,
+    "starBonusCoins": [0, 10, 25, 50],
+    "perfectLayerCoins": 15,
+    "cutCoinsPerLevel": 30,
+    "flowCoinMultiplier": 2.0,
+    "goldenMultiplier": 3.0,
+    "giantMultiplier": 2.0,
+    "rewardedMultiplier": 3,
+    "duplicateCoins": [25, 60, 150, 400],
+    "prizeRarityWeights": [70, 22, 7, 1],
+    "goldenPrizeMinRarity": 1,
+    "giantPrizeRarity": 3
+  },
+  "stars": { "threeStar": 0.78, "twoStar": 0.5, "cleanWeight": 0.6, "smoothWeight": 0.4 },
+  "flow": {
+    "fillPerSecond": 0.2,
+    "drainPerSecond": 0.4,
+    "idleDrainPerSecond": 0.06,
+    "idleGraceSeconds": 1.5,
+    "smoothLow": 0.45,
+    "smoothHigh": 0.8,
+    "exitThreshold": 0.55
+  },
+  "stroke": { "franticSpeed": 5.5, "jerkSensitivity": 2.2, "smoothTau": 0.25, "minSpeed": 0.05 },
+  "blade": {
+    "followRate": 30,
+    "dragByHardness": 3.0,
+    "restTiltDegrees": 30,
+    "travelTiltDegrees": 16,
+    "turnRate": 12,
+    "fingerOffset": 0.035,
+    "speedForFullScrape": 2.5
+  },
+  "shave": {
+    "sizeX": 1.0,
+    "sizeZ": 2.7,
+    "baseThickness": 0.16,
+    "layerThickness": 0.035,
+    "giantScale": 1.2,
+    "tickSpacing": 0.07,
+    "curlSegment": 0.024,
+    "maxCurls": 40
+  },
+  "cube": {
+    "cubeSize": 0.125,
+    "countX": 8,
+    "countZ": 20,
+    "giantCountX": 10,
+    "giantCountZ": 24,
+    "gap": 0.05,
+    "rippleDelay": 0.022,
+    "popImpulse": 1.5,
+    "maxPieces": 480
+  },
+  "feel": {
+    "cutZoomFov": 3.5,
+    "finalZoomFov": 9,
+    "finalSlowMoScale": 0.25,
+    "finalSlowMoSeconds": 0.9,
+    "wetDullSeconds": 7,
+    "maxDropSoundsPerSecond": 14
+  },
+  "haptics": { "tickIntensity": 0.35, "scrapeIntensity": 0.22, "finalPulseIntensity": 1.0, "finalPulseSeconds": 0.18 },
+  "ads": {
+    "interstitialMinIntervalSec": 60,
+    "interstitialStartLevel": 4,
+    "interstitialEveryNLevels": 2,
+    "mockAdSeconds": 3
+  },
+  "privacy": { "childAgeBelow": 13, "analyticsForChildren": false, "attPromptAfterLevel": 3 },
+  "goldenLook": {
+    "layerColors": ["#C98A12", "#E9B62E", "#F8D768"],
+    "glitter": 0.85,
+    "sssColor": "#FFD27A",
+    "gloss": 0.75
+  },
+  "products": [
+    { "id": "remove_ads", "type": "non_consumable", "price": "$3.99", "gems": 0 },
+    { "id": "starter_pack", "type": "non_consumable", "price": "$1.99", "gems": 120 },
+    { "id": "gems_1", "type": "consumable", "price": "$0.99", "gems": 80 },
+    { "id": "gems_2", "type": "consumable", "price": "$4.99", "gems": 450 }
+  ]
+}

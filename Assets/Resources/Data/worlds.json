@@ -1,0 +1,22 @@
+{
+  "worlds": [
+    { "id": "spa_bathroom", "name": "Spa Bathroom", "firstLevel": 1,
+      "tableColor": "#E9DCCB", "tableEdgeColor": "#CDB79C", "bgTop": "#BFE3EA", "bgBottom": "#F4EFE6",
+      "lightColor": "#FFF4E2", "lightIntensity": 1.25, "ambientColor": "#B9C6CF", "ambience": "amb_spa_loop" },
+    { "id": "candy_lab", "name": "Candy Lab", "firstLevel": 21,
+      "tableColor": "#FFD9E8", "tableEdgeColor": "#F5A9C8", "bgTop": "#FFB3D1", "bgBottom": "#FFF0F6",
+      "lightColor": "#FFF0F8", "lightIntensity": 1.3, "ambientColor": "#D9B8C8", "ambience": "amb_candy_loop" },
+    { "id": "bath_house", "name": "Japanese Bath House", "firstLevel": 41,
+      "tableColor": "#B98A5A", "tableEdgeColor": "#8C6239", "bgTop": "#3E5C50", "bgBottom": "#D9C7A3",
+      "lightColor": "#FFE2B8", "lightIntensity": 1.15, "ambientColor": "#8FA396", "ambience": "amb_bathhouse_loop" },
+    { "id": "space_station", "name": "Space Station", "firstLevel": 61,
+      "tableColor": "#C9D1DC", "tableEdgeColor": "#8A96A8", "bgTop": "#0B1030", "bgBottom": "#3B2A6B",
+      "lightColor": "#DDE8FF", "lightIntensity": 1.2, "ambientColor": "#5A6690", "ambience": "amb_space_loop" },
+    { "id": "underwater", "name": "Underwater", "firstLevel": 81,
+      "tableColor": "#E4D5A8", "tableEdgeColor": "#C2AD78", "bgTop": "#0E6C8C", "bgBottom": "#7FD6D0",
+      "lightColor": "#CFF6FF", "lightIntensity": 1.1, "ambientColor": "#5FA8B5", "ambience": "amb_underwater_loop" },
+    { "id": "winter_cabin", "name": "Winter Cabin", "firstLevel": 101,
+      "tableColor": "#9C6B43", "tableEdgeColor": "#6E4728", "bgTop": "#8FB6D9", "bgBottom": "#F2F6FA",
+      "lightColor": "#FFD9A8", "lightIntensity": 1.2, "ambientColor": "#93A4B8", "ambience": "amb_cabin_loop" }
+  ]
+}

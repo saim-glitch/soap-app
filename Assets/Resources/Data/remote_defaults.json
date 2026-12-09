@@ -1,0 +1,21 @@
+{
+  "values": [
+    { "key": "interstitial_min_interval_sec", "value": "60" },
+    { "key": "interstitial_start_level", "value": "4" },
+    { "key": "interstitial_every_n_levels", "value": "2" },
+    { "key": "rewarded_triple_enabled", "value": "true" },
+    { "key": "feature_flow_meter", "value": "true" },
+    { "key": "force_consent_form", "value": "true" },
+    { "key": "level_order", "value": "" },
+    { "key": "price_remove_ads", "value": "$3.99" }
+  ],
+  "tests": [
+    {
+      "name": "interstitial_frequency",
+      "variants": [
+        { "name": "control", "weight": 50, "overrides": [] },
+        { "name": "relaxed", "weight": 50, "overrides": [ { "key": "interstitial_every_n_levels", "value": "3" } ] }
+      ]
+    }
+  ]
+}
